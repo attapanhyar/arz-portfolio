@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: arz-law-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py migrate
+    startCommand: gunicorn arz_law_api.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: arz-law-api.onrender.com,*.vercel.app
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://arz-portfolio.vercel.app"
+
+databases:
+  - name: arz-db
+    databaseName: arz_db
+    user: arz_user
+    plan: free
